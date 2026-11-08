@@ -1,6 +1,8 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+#include <stdio.h>
+
 typedef enum e_op
 {
 	SA,
@@ -45,5 +47,6 @@ void	stack_push(int *src, int *src_size, int *dst, int *dst_size);
 void	stack_rotate(int *arr, int size);
 void	stack_rrotate(int *arr, int size);
 void	do_op(t_data *c, t_op op);
+float	calc_disorder(int *a, int size);
 
 #endif

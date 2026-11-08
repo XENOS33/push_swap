@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 22:08:49 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/08 23:42:56 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/09 00:29:40 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,42 +44,38 @@ static void	step(t_data *d, t_op op)
 	show(d);
 }
 
-int	main(int ac, char **av)
+int	main(void)
 {
-	int		a_arr[12] = {2, 1, 3, 6, 5, 8};
-	int		b_arr[12] = {0};
+	int		a_arr[15] = {8, 3, 14, 1, 11, 6, 15, 4, 9, 2, 13, 5, 10, 7, 12};
+	int		b_arr[6] = {0};
+	int i = 0;
+	int ope = 0;
 	t_data	d = {0};
 
-	if (ac < 2)
-	{
-		printf("To few argument");
-		return(0);
-	}
 	setbuf(stdout, NULL);
 	d.a = a_arr;
 	d.b = b_arr;
-	d.size_a = 6;
-	d.size_b = 6;
+	d.size_a = 15;
+	d.size_b = 0;
 	printf("Init a and b:\n");
 	show(&d);
-	step(&d, SA);
-	step(&d, SB);
-	step(&d, SS);
-	step(&d, PA);
-	step(&d, PB);
-	step(&d, RA);
-	step(&d, RB);
-	step(&d, RR);
-	step(&d, RRA);
-	step(&d, RRB);
-	step(&d, RRR);
+	while (calc_disorder(d.a, d.size_a) > 0) // Tri a bulle test. 
+	{
+		if (d.a[0] > d.a[1]) // Si la premiere valeur de la stack est superieur a la deuxieme valeur de la stack
+		{
+			step(&d, SA); // Swap
+			ope++;		  // Incrementation du compteur d'operation
+		}
+		step(&d, RA); // On remonte de 1 tout les elements de la stack. (le Premier element de la stack passe en dernier)
+		ope++; // Incrementation du compteur d'operation
+		i++;
+		if(i == d.size_a - 1) // si i est arriver a la fin de la stack, on le remet au debut.
+		{
+			step(&d, RA);
+			ope++;
+			i = 0;
+		}
+	}
+	printf("%d\n", ope);
 	return (0);
 }
-
-// A B
-// 2 3
-// 1 1
-// 3 5
-// 6 8
-// 5 6
-// 8 2
