@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 11:26:48 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/08 11:57:34 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/08 22:09:37 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,22 +35,4 @@ float	calc_disorder(int *a, int size)
 	if (total_pairs == 0)
 		return (0.0f);
 	return ((float)mistakes / (float)total_pairs);
-}
-
-#include <stdio.h>
-
-int main()
-{
-    int a[] = {3,4,5,1,2,6,9,7,8};
-    int size = 5;
-    float res;
-    res = calc_disorder(a, size);
-    printf("%f\n",res);
-    if (res < 0.2)
-       return(printf("Simple algorithm needed.\n"));
-    if (res >= 0.2 && res < 0.5)
-        return(printf("Medium algorithm needed.\n"));
-    if (res >= 0.5)
-        return(printf("Complex algorithm needed.\n"));
-    return (0);
 }

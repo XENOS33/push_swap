@@ -1,4 +1,22 @@
-typedef enum e_strat // memorise le flag choisi
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+typedef enum e_op
+{
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR
+}	t_op;
+
+typedef enum e_strat
 {
 	SIMPLE,
 	MEDIUM,
@@ -6,22 +24,26 @@ typedef enum e_strat // memorise le flag choisi
 	ADAPTIVE
 }	t_strat;
 
-typedef struct s_stack // regroupe une stack en un seul obj
+typedef struct s_data
 {
-	int	*data;
-	int	size;
-}	t_stack;
+	int			*a;
+	int			*b;
+	int			size_a;
+	int			size_b;
+	int			n;
+	float		disorder;
+	t_strat		strat;
+	const char	*complexity;
+	int			bench;
+	int			count[11];
+	t_op		*ops;
+	int			ops_len;
+}	t_data;
 
-typedef struct s_ctx
-{
-	t_stack		a;           // stack A avec une capacite de n
-	t_stack		b;           // stack B avec une capacite de n
-	int			n;           // le nombre total d'element au depart.
-	float		disorder;    // calculer une seule fois apres le parsing
-	t_strategy	strat;       // flag donner par le user
-	const char	*complexity; // type de complexite utilisee
-	int			bench;       // un bool pour savoir si on affiche les metrique sur stderr
-	int			count[11];   // compteur par ope indexer par enum t_op
-	t_op		*ops;        // tab des opes generer
-	int			ops_len;     // tab des opes generer
-}	t_ctx;
+void	stack_swap(int *arr, int size);
+void	stack_push(int *src, int *src_size, int *dst, int *dst_size);
+void	stack_rotate(int *arr, int size);
+void	stack_rrotate(int *arr, int size);
+void	do_op(t_data *c, t_op op);
+
+#endif
