@@ -6,13 +6,13 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 21:04:37 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/08 23:50:46 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/09 00:28:14 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdio.h>
-//#include "push_swap.h"
+#include "push_swap.h"
 
 // compter le nombre de flag et si il y a pas le compte c'est qu il y avait des flags 
 int legit_flag(char *av) // if flag_existe == 0 & is it no existe == 1
@@ -62,8 +62,17 @@ int		is_num(char **av) // lui donner le pointer apres
 	return (0); // que des chiffres
 }
 
+void	strcopy(char **av, t_data **data)
+{
+	int	i;
+	char *tmp_itoa;
+
+	i = 0;
+	while ()
+}
+
 // check qu il faut max 1 flags 
-int		parse_args(int ac, char **av) // return 0 ok et return 1 NOK
+int		parse_args(int ac, char **av, t_data *data) // return 0 ok et return 1 NOK
 {
 	int		*a;
 	int		i;
@@ -97,23 +106,11 @@ int		parse_args(int ac, char **av) // return 0 ok et return 1 NOK
 		count_numbers = ac - (count_flag - 1);
 		if (count_malloc + count_flag  == -1)
 			return (1);
-		a = malloc(sizeof(int) * count_numbers); // nombre d'argument - les flags
-	}
-	return (0);
-}
-
-
-int main(int argc, char **argv)
-{
-	if (argc > 2)
-	{	
-		if (parse_args(argc, argv) == 1)
-		{
-			printf("bad parser");
-			return (0);	
-		}
-		else
-			printf("Good parser");
+		data->size_a = count_numbers;
+		data->a = malloc(sizeof(int) * count_numbers); // nombre d'argument - les flags
+		if (!data->a)
+			return(NULL);
+		strcopy(&av[count_flag + 1], &data->a);
 	}
 	return (0);
 }
