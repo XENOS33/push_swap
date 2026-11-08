@@ -48,5 +48,7 @@ void	stack_rotate(int *arr, int size);
 void	stack_rrotate(int *arr, int size);
 void	do_op(t_data *c, t_op op);
 float	calc_disorder(int *a, int size);
+char	*ft_itoa(int n);
+int		parse_args(int ac, char **av, t_data *data); // return 0 ok et return 1 NOK
 
 #endif
