@@ -41,7 +41,7 @@ float	calc_disorder(int *a, int size)
 
 int main()
 {
-    int a[] = {5,4,3,1,2};
+    int a[] = {3,4,5,1,2,6,9,7,8};
     int size = 5;
     float res;
     res = calc_disorder(a, size);
