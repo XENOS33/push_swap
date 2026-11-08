@@ -6,7 +6,7 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 21:04:37 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/08 23:42:22 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/08 23:50:46 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ int		is_num(char **av) // lui donner le pointer apres
 	return (0); // que des chiffres
 }
 
-
+// check qu il faut max 1 flags 
 int		parse_args(int ac, char **av) // return 0 ok et return 1 NOK
 {
 	int		*a;
@@ -89,7 +89,8 @@ int		parse_args(int ac, char **av) // return 0 ok et return 1 NOK
 			}
 			i++;
 		}
-		printf("nb flags : %d", count_flag);
+		if (count_flag > 1)
+			return (1);
 		if(is_num(&av[count_flag + 1]) == 1) // verifie si les nombres en sont bien 
 			return (1);
 		i = 0;
