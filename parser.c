@@ -6,13 +6,15 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 21:04:37 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 00:28:14 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/09 01:21:32 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdio.h>
 #include "push_swap.h"
+// strchr pour comparer chaque caractere n est pas au desssus du min ou max;
+
 
 // compter le nombre de flag et si il y a pas le compte c'est qu il y avait des flags 
 int legit_flag(char *av) // if flag_existe == 0 & is it no existe == 1
@@ -62,16 +64,23 @@ int		is_num(char **av) // lui donner le pointer apres
 	return (0); // que des chiffres
 }
 
-void	strcopy(char **av, t_data **data)
+void	strcopy(char **av, t_data *data)
 {
 	int	i;
-	char *tmp_itoa;
+	unsigned long	max;
 
+	max = 0;
 	i = 0;
-	while ()
+	while (av[i])
+	{
+		data->a[i] = ft_atoi(av[i]);
+		i++;
+	}
 }
 
 // check qu il faut max 1 flags 
+
+// checker que chaque nombre fasse pas plus 10 ou 11
 int		parse_args(int ac, char **av, t_data *data) // return 0 ok et return 1 NOK
 {
 	int		*a;
@@ -103,14 +112,14 @@ int		parse_args(int ac, char **av, t_data *data) // return 0 ok et return 1 NOK
 		if(is_num(&av[count_flag + 1]) == 1) // verifie si les nombres en sont bien 
 			return (1);
 		i = 0;
-		count_numbers = ac - (count_flag - 1);
+		count_numbers = ac - 1 - count_flag;
 		if (count_malloc + count_flag  == -1)
 			return (1);
 		data->size_a = count_numbers;
 		data->a = malloc(sizeof(int) * count_numbers); // nombre d'argument - les flags
 		if (!data->a)
-			return(NULL);
-		strcopy(&av[count_flag + 1], &data->a);
+			return(0);
+		strcopy(&av[count_flag + 1], data);
 	}
 	return (0);
 }

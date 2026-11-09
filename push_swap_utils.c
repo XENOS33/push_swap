@@ -6,48 +6,33 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:29:08 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 00:29:26 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/09 01:03:24 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-char	*ft_itoa(int n)
+int	ft_atoi(const char *nptr)
 {
-	char	*new;
-	int		len_n;
-	long	tmp_n;
-	int		i;
-	long	nb;
+	int	result;
+	int	i;
+	int	sign;
 
-	len_n = 1;
-	tmp_n = n;
-	nb = n;
-	if (n < 0)
+	i = 0;
+	sign = 1;
+	result = 0;
+	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == ' ')
+		i++;
+	if (nptr[i] == '+' || nptr[i] == '-')
 	{
-		nb *= -1;
-		tmp_n *= -1;
-		len_n++;
+		if (nptr[i] == '-')
+			sign *= -1;
+		i++;
 	}
-	while (tmp_n > 9)
+	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
-		len_n++;
-		tmp_n /= 10;
+		result = (result * 10) + nptr[i] - '0';
+		i++;
 	}
-	new = malloc(sizeof(char) * (len_n + 1));
-	if (!new)
-		return (NULL);
-	new[len_n] = '\0';
-	i = len_n - 1;
-	if (nb < 0)
-		nb *= -1;
-	while (i >= 0 && (i > 0 || n >= 0))
-	{
-		new[i] = nb % 10 + '0';
-		nb /= 10;
-		i--;
-	}
-	if (n < 0)
-		new[0] = '-';
-	return (new);
+	return (result * sign);
 }
