@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 22:10:50 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/09 19:58:19 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/09 20:07:52 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static const char	*op_type(int op)
 	return (names[op]);
 }
 
-static void	op_exec(t_data *c, int op)
+static void	op_exec(t_data *data, int op)
 {
 	if (op == SA || op == SS)
 		stack_swap(data->a, data->size_a);
@@ -49,21 +49,20 @@ static void	print_op(int op)
 	int			i;
 
     type = op_type(op);
-    i = 0;
-	while (type && type[i])
+    if (!type)
+		return;
+	i = 0;
+	while (type[i])
         i++;
-	if (type)
-	{
-		write(1, type, i);
-		write(1, "\n", 1);
-	}
+	write(1, type, i);
+	write(1, "\n", 1);
 }
 
-void	do_op(t_data *c, t_op op)
+void	do_op(t_data *data, int op)
 {
 	if (op < SA || op > RRR)
 		return ;
-    op_exec(c, op);
-    c->count[op]++;
+    op_exec(data, op);
+    data->count[op]++;
     print_op(op);
 }

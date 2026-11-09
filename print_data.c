@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:33:20 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/09 15:34:09 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/09 20:08:42 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	show(t_data *d)
 	printf("_ _\na b\n");
 }
 
-void	step(t_data *d, t_op op)
+void	step(t_data *d, int op)
 {
 	printf("----------------------------\n");
 	printf("Exec ");
