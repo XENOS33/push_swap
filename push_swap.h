@@ -34,7 +34,9 @@ typedef struct s_data
 	int			size_a;
 	int			size_b;
 	int			flag;
+	float		disorder;
 	int			count[OP_COUNT];
+	char		*strat;
 }	t_data;
 
 // Stack operations
@@ -51,7 +53,7 @@ int     parse_args(int ac, char **av, t_data *data);
 int     ft_atoi(const char *nptr);
 
 // Disorder
-float   calc_disorder(int *a, int size);
+float   calc_disorder(int *a, int size, t_data *data);
 
 // Sorting algorithms
 void    buble_sort(t_data *data);
@@ -60,5 +62,6 @@ void    ft_chunck_based(t_data *data);
 // Display
 void    show(t_data *data);
 void    step(t_data *data, int op);
+void	bench(t_data *data);
 
 #endif

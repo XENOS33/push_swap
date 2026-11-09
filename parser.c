@@ -3,31 +3,45 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 21:04:37 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 14:47:08 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:55:03 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include "push_swap.h"
 
+int	check_double(int *a, int size)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < size)
+	{
+		j = i + 1;
+		while (j < size)
+		{
+			if (a[i] == a[j])
+				return (1);
+			j++;
+		}
+		i++;
+	}
+	return (0);
+}
+
 int	legit_flag(char *av, t_data *data)
 {
 	int		i;
 	int		j;
-	char	*flags[6];
+	char	*flags[5] = {"--simple", "--medium", "--complex", "--adaptive", "--bench"};
 
 	i = 0;
 	j = 0;
-	flags[0] = "--simple";
-	flags[1] = "--medium";
-	flags[2] = "--complex";
-	flags[3] = "--adaptive";
-	flags[4] = "--bench";
-	flags[5] = NULL;
-	while (flags[i])
+	while (i < 5)
 	{
 		while (flags[i][j] == av[j])
 		{
@@ -100,7 +114,7 @@ int	parse_args(int ac, char **av, t_data *data)
 			}
 			i++;
 		}
-		if (count_flag > 1)
+		if (count_flag > 2)
 			return (1);
 		if (is_num(&av[count_flag + 1]) == 1)
 			return (1);
@@ -113,6 +127,8 @@ int	parse_args(int ac, char **av, t_data *data)
 		if (!data->a)
 			return (1);
 		strcopy(&av[count_flag + 1], data);
+		if (check_double(data->a, data->size_a) == 1)
+			return (1);		
 	}
 	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 20:14:24 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:18:34 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,21 +29,6 @@ static void	select_algorithm(t_data *data, float disorder)
 		else
 			buble_sort(data);
 	}
-}
-
-static void	print_operations(t_data *data)
-{
-	printf("sa:  %d\n", data->count[SA]);
-	printf("sb:  %d\n", data->count[SB]);
-	printf("ss:  %d\n", data->count[SS]);
-	printf("pa:  %d\n", data->count[PA]);
-	printf("pb:  %d\n", data->count[PB]);
-	printf("ra:  %d\n", data->count[RA]);
-	printf("rb:  %d\n", data->count[RB]);
-	printf("rr:  %d\n", data->count[RR]);
-	printf("rra: %d\n", data->count[RRA]);
-	printf("rrb: %d\n", data->count[RRB]);
-	printf("rrr: %d\n", data->count[RRR]);
 }
 
 int	main(int argc, char **argv)
@@ -76,9 +61,8 @@ int	main(int argc, char **argv)
 		free(data);
 		return (1);
 	}
-	disorder = calc_disorder(data->a, data->size_a);
+	disorder = calc_disorder(data->a, data->size_a, data);
 	select_algorithm(data, disorder);
-	print_operations(data);
 	free(data->a);
 	free(data->b);
 	free(data);

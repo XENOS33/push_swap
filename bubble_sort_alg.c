@@ -23,7 +23,7 @@ void	buble_sort(t_data *data)
 		return ;
 	data->size_b = 0;
 	i = 0;
-	while (calc_disorder(data->a, data->size_a) > 0)
+	while (calc_disorder(data->a, data->size_a, data) > 0)
 	{
 		if (data->a[0] > data->a[1])
 			do_op(data, SA);
