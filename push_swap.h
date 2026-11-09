@@ -34,14 +34,8 @@ typedef struct s_data
 	int			*b;
 	int			size_a;
 	int			size_b;
-	int			n;
-	float		disorder;
 	int			flag;
-	const char	*complexity;
-	int			bench;
-	int			count[11];
-	t_op		*ops;
-	int			ops_len;
+	int			count[0];
 }	t_data;
 
 void	stack_swap(int *arr, int size);
