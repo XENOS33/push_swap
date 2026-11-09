@@ -6,7 +6,7 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:29:08 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 01:03:24 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/09 02:06:13 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	ft_atoi(const char *nptr)
 {
-	int	result;
+	long	result;
 	int	i;
 	int	sign;
 
@@ -32,6 +32,8 @@ int	ft_atoi(const char *nptr)
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
 		result = (result * 10) + nptr[i] - '0';
+		if (n * sign > 2147483647 || n * sign < -2147483648)
+			return (1);
 		i++;
 	}
 	return (result * sign);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 21:04:37 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 01:35:15 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/09 01:57:06 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,26 +17,29 @@
 
 
 // compter le nombre de flag et si il y a pas le compte c'est qu il y avait des flags 
-int legit_flag(char *av) // if flag_existe == 0 & is it no existe == 1
+int legit_flag(char *av, t_data *data) // if flag_existe == 0 & is it no existe == 1
 {
 	int		i;
 	int		j;
 
 	i = 0;
 	j = 0;
-	char *flags[6] = {"--simple", "--medium", "--complex", "--complex", "--adaptive", "--bench"};
+	char *flags[5] = {"--simple", "--medium", "--complex", "--adaptive", "--bench"};
 
-	//verifier si c'est un flag avec les deux "--""
 	i = 0;
 	
 	while (flags[i])
 	{
 		while (flags[i][j] == av[j])
 		{
-			if (av[j + 1] == '\0' && flags[i][j + 1] == '\0')
-				return (0);
+			if (av[j] == '\0' &&	 flags[i][j] == '\0')
+			{
+				data->flag = i;
+				return (0);	
+			}
 			j++;
 		}
+		j = 0;
 		i++;
 	}
 	return (1);
@@ -102,7 +105,7 @@ int		parse_args(int ac, char **av, t_data *data) // return 0 ok et return 1 NOK
 			if (av[i][0] == '-' && av[i][1] == '-')
 			{
 				count_flag++;
-				if (legit_flag(av[i]) == 1)
+				if (legit_flag(av[i], data) == 1)
 					return (1);
 			}
 			i++;

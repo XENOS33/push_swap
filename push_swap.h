@@ -36,7 +36,7 @@ typedef struct s_data
 	int			size_b;
 	int			n;
 	float		disorder;
-	t_strat		strat;
+	int			flag;
 	const char	*complexity;
 	int			bench;
 	int			count[11];

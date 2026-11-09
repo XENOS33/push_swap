@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 01:36:31 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/09 02:00:54 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,9 @@
 
 int main(int argc, char **argv)
 {
+	float	taux_disorder;
+
+	taux_disorder = 0;
 	if (argc < 2)
 		return (0);
 	t_data *data;
@@ -27,8 +30,14 @@ int main(int argc, char **argv)
 	else
 		printf("Good parser\n");
 	
-	//for (int i = 0; i < data->size_a; i++)
-    //printf("%d\n", data->a[i]);
+	if (data->flag == 3)
+	{
+		taux_disorder = calc_disorder(data->a, data->size_a);
+		if (taux_disorder < (float)0.21)
+			buble_sort(data);
+		else
+			printf("au dessus de 0.2");
+	}
 	buble_sort(data);
 	return (0);
 }
