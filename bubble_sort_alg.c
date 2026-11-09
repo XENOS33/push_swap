@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bubble_sort_alg.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:20:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/09 20:06:25 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/09 22:22:54 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	buble_sort(t_data *data)
 		return ;
 	data->size_b = 0;
 	i = 0;
-	while (calc_disorder(data->a, data->size_a, data) > 0)
+	while (data->disorder > 0)
 	{
 		if (data->a[0] > data->a[1])
 			do_op(data, SA);
@@ -34,5 +34,6 @@ void	buble_sort(t_data *data)
 			do_op(data, RA);
 			i = 0;
 		}
+		calc_disorder(data->a, data->size_a, data);
 	}
 }

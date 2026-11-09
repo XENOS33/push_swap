@@ -6,13 +6,13 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 11:26:48 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/09 20:01:41 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/09 22:20:50 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	calc_disorder(int *a, int size, t_data *data)
+void	calc_disorder(int *a, int size, t_data *data)
 {
 	int		i;
 	int		j;
@@ -35,7 +35,6 @@ float	calc_disorder(int *a, int size, t_data *data)
 		i++;
 	}
 	if (total_pairs == 0)
-		return (0.0f);
+		data->disorder = 0.0f;
 	data->disorder = (float)mistakes / (float)total_pairs;
-	return ((float)mistakes / (float)total_pairs);
 }

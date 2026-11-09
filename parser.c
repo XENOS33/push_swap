@@ -6,7 +6,7 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 21:04:37 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 21:55:03 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/09 23:12:43 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,13 @@ int	legit_flag(char *av, t_data *data)
 		{
 			if (av[j] == '\0' && flags[i][j] == '\0')
 			{
-				data->flag = i;
+				if (i < 4)
+				{
+					data->max_flag += 1;
+					data->flag = i;
+				}
+				if (i == 4)
+					data->bench = 1;
 				return (0);
 			}
 			j++;
@@ -110,6 +116,8 @@ int	parse_args(int ac, char **av, t_data *data)
 			{
 				count_flag++;
 				if (legit_flag(av[i], data) == 1)
+					return (1);
+				if (data->max_flag > 1)
 					return (1);
 			}
 			i++;

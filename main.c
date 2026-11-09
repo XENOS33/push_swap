@@ -6,7 +6,7 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 21:18:34 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/09 22:53:46 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ static void	select_algorithm(t_data *data, float disorder)
 int	main(int argc, char **argv)
 {
 	t_data	*data;
-	float	disorder;
 	int		i;
 
 	if (argc < 2)
@@ -61,8 +60,11 @@ int	main(int argc, char **argv)
 		free(data);
 		return (1);
 	}
-	disorder = calc_disorder(data->a, data->size_a, data);
-	select_algorithm(data, disorder);
+	calc_disorder(data->a, data->size_a, data);
+	data->start_disorder = data->disorder;
+	select_algorithm(data, data->disorder);
+	if (data->bench == 1)
+		bench(data);
 	free(data->a);
 	free(data->b);
 	free(data);

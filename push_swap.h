@@ -30,11 +30,15 @@
 typedef struct s_data
 {
 	int			*a;
+	int			bench;
 	int			*b;
 	int			size_a;
 	int			size_b;
 	int			flag;
+	int			max_flag;
 	float		disorder;
+	float		start_disorder;
+	int			total_count;
 	int			count[OP_COUNT];
 	char		*strat;
 }	t_data;
@@ -53,7 +57,7 @@ int     parse_args(int ac, char **av, t_data *data);
 int     ft_atoi(const char *nptr);
 
 // Disorder
-float   calc_disorder(int *a, int size, t_data *data);
+void   calc_disorder(int *a, int size, t_data *data);
 
 // Sorting algorithms
 void    buble_sort(t_data *data);
