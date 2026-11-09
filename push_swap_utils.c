@@ -15,8 +15,8 @@
 int	ft_atoi(const char *nptr)
 {
 	long	result;
-	int	i;
-	int	sign;
+	int		i;
+	int		sign;
 
 	i = 0;
 	sign = 1;
@@ -32,7 +32,7 @@ int	ft_atoi(const char *nptr)
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
 		result = (result * 10) + nptr[i] - '0';
-		if (n * sign > 2147483647 || n * sign < -2147483648)
+		if (result * sign > 2147483647 || result * sign < -2147483648)
 			return (1);
 		i++;
 	}

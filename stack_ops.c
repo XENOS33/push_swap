@@ -25,8 +25,9 @@ void	stack_swap(int *arr, int size)
 
 void	stack_push(int *src, int *src_size, int *dst, int *dst_size)
 {
-	int tmp;
-	int i;
+	int	tmp;
+	int	i;
+
 	if (*src_size == 0)
 		return ;
 	tmp = src[0];
@@ -49,8 +50,9 @@ void	stack_push(int *src, int *src_size, int *dst, int *dst_size)
 
 void	stack_rotate(int *arr, int size)
 {
-	int tmp;
-	int i;
+	int	tmp;
+	int	i;
+
 	if (size < 2)
 		return ;
 	tmp = arr[0];
@@ -65,8 +67,9 @@ void	stack_rotate(int *arr, int size)
 
 void	stack_rrotate(int *arr, int size)
 {
-	int tmp;
-	int i;
+	int	tmp;
+	int	i;
+
 	if (size < 2)
 		return ;
 	tmp = arr[size - 1];
