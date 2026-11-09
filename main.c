@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jucourbe <jucourbe@student.42.fr>          +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 15:22:34 by jucourbe         ###   ########.fr       */
+/*   Updated: 2026/11/09 16:43:27 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,10 @@ int	main(int argc, char **argv)
 		taux_disorder = calc_disorder(data->a, data->size_a);
 		if (taux_disorder < (float)0.21)
 			buble_sort(data);
-		else
-			printf("au dessus de 0.2");
+		else if ((taux_disorder >= (float)0.21) && (taux_disorder < (float)0.26))
+			ft_chunck_based(data);
+		else if (taux_disorder > (float)0.26)
+			printf("Taux > 0.25");
 	}
 	else
 		buble_sort(data);

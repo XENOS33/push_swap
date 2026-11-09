@@ -47,5 +47,8 @@ float	calc_disorder(int *a, int size);
 int		ft_atoi(const char *nptr);
 int		parse_args(int ac, char **av, t_data *data);
 void	buble_sort(t_data *data);
+void	ft_chunck_based(t_data *data);
+void	show(t_data *d);
+void	step(t_data *d, t_op op);
 
 #endif
