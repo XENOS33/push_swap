@@ -5,28 +5,27 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-typedef enum e_op
-{
-	SA,
-	SB,
-	SS,
-	PA,
-	PB,
-	RA,
-	RB,
-	RR,
-	RRA,
-	RRB,
-	RRR
-}	t_op;
+//Operation
+# define SA 0
+# define SB 1
+# define SS 2
+# define PA 3
+# define PB 4
+# define RA 5
+# define RB 6
+# define RR 7
+# define RRA 8
+# define RRB 9
+# define RRR 10
 
-typedef enum e_strat
-{
-	SIMPLE,
-	MEDIUM,
-	COMPLEX,
-	ADAPTIVE
-}	t_strat;
+# define OP_COUNT 11
+
+//Strategies
+# define SIMPLE 0
+# define MEDIUM 1
+# define COMPLEX 2
+# define ADAPTIVE 3
+# define BENCH 4
 
 typedef struct s_data
 {
@@ -35,20 +34,31 @@ typedef struct s_data
 	int			size_a;
 	int			size_b;
 	int			flag;
-	int			count[0];
+	int			count[OP_COUNT];
 }	t_data;
 
-void	stack_swap(int *arr, int size);
-void	stack_push(int *src, int *src_size, int *dst, int *dst_size);
-void	stack_rotate(int *arr, int size);
-void	stack_rrotate(int *arr, int size);
-void	do_op(t_data *c, t_op op);
-float	calc_disorder(int *a, int size);
-int		ft_atoi(const char *nptr);
-int		parse_args(int ac, char **av, t_data *data);
-void	buble_sort(t_data *data);
-void	ft_chunck_based(t_data *data);
-void	show(t_data *d);
-void	step(t_data *d, t_op op);
+// Stack operations
+void    stack_swap(int *arr, int size);
+void    stack_push(int *src, int *src_size, int *dst, int *dst_size);
+void    stack_rotate(int *arr, int size);
+void    stack_rrotate(int *arr, int size);
+
+// Push_swap operations
+void    do_op(t_data *data, int op);
+
+// Parsing
+int     parse_args(int ac, char **av, t_data *data);
+int     ft_atoi(const char *nptr);
+
+// Disorder
+float   calc_disorder(int *a, int size);
+
+// Sorting algorithms
+void    buble_sort(t_data *data);
+void    ft_chunck_based(t_data *data);
+
+// Display
+void    show(t_data *data);
+void    step(t_data *data, int op);
 
 #endif

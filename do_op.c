@@ -6,14 +6,14 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 22:10:50 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/09 01:02:13 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/09 19:58:19 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <unistd.h>
 
-static const char	*op_type(t_op op)
+static const char	*op_type(int op)
 {
 	static const char	*names[] = {"sa", "sb", "ss", "pa", "pb", "ra",
 		"rb", "rr", "rra", "rrb", "rrr"};
@@ -23,27 +23,27 @@ static const char	*op_type(t_op op)
 	return (names[op]);
 }
 
-static void	op_exec(t_data *c, t_op op)
+static void	op_exec(t_data *c, int op)
 {
 	if (op == SA || op == SS)
-		stack_swap(c->a, c->size_a);
+		stack_swap(data->a, data->size_a);
 	if (op == SB || op == SS)
-		stack_swap(c->b, c->size_b);
+		stack_swap(data->b, data->size_b);
 	if (op == PA)
-		stack_push(c->b, &c->size_b, c->a, &c->size_a);
+		stack_push(data->b, &data->size_b, data->a, &data->size_a);
 	if (op == PB)
-		stack_push(c->a, &c->size_a, c->b, &c->size_b);
+		stack_push(data->a, &data->size_a, data->b, &data->size_b);
 	if (op == RA || op == RR)
-		stack_rotate(c->a, c->size_a);
+		stack_rotate(data->a, data->size_a);
 	if (op == RB || op == RR)
-		stack_rotate(c->b, c->size_b);
+		stack_rotate(data->b, data->size_b);
 	if (op == RRA || op == RRR)
-		stack_rrotate(c->a, c->size_a);
+		stack_rrotate(data->a, data->size_a);
 	if (op == RRB || op == RRR)
-		stack_rrotate(c->b, c->size_b);
+		stack_rrotate(data->b, data->size_b);
 }
 
-static void	print_op(t_op op)
+static void	print_op(int op)
 {
 	const char	*type;
 	int			i;
