@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:20:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/09 15:35:21 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/09 17:05:20 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	buble_sort(t_data *data)
 	setbuf(stdout, NULL);
 	printf("Init a and b:\n");
 	show(data);
-	while (calc_disorder(data->a, data->size_a) > 0)
+	while (calc_disorder(data->a, data->size_a, data) > 0)
 	{
 		if (data->a[0] > data->a[1])
 		{
