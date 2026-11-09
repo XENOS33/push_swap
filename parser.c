@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 21:04:37 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 01:21:32 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/09 01:35:15 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,9 +67,9 @@ int		is_num(char **av) // lui donner le pointer apres
 void	strcopy(char **av, t_data *data)
 {
 	int	i;
-	unsigned long	max;
+	//unsigned long	max;
 
-	max = 0;
+	//max = 0;
 	i = 0;
 	while (av[i])
 	{
@@ -83,7 +83,7 @@ void	strcopy(char **av, t_data *data)
 // checker que chaque nombre fasse pas plus 10 ou 11
 int		parse_args(int ac, char **av, t_data *data) // return 0 ok et return 1 NOK
 {
-	int		*a;
+	//int		*a;
 	int		i;
 	int		count_malloc;
 	int		count_flag;

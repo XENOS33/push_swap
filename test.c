@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 22:08:49 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/09 00:29:40 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/09 01:31:49 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,38 +44,40 @@ static void	step(t_data *d, t_op op)
 	show(d);
 }
 
-int	main(void)
-{
-	int		a_arr[15] = {8, 3, 14, 1, 11, 6, 15, 4, 9, 2, 13, 5, 10, 7, 12};
-	int		b_arr[6] = {0};
-	int i = 0;
-	int ope = 0;
-	t_data	d = {0};
 
+void	buble_sort(t_data *data)
+{
+	int	i;
+	int	ope;
+
+	if (data->size_a < 2)
+		return ;
+	data->b = malloc(sizeof(int) * data->size_a);
+	if (!data->b)
+		return ;
+	data->size_b = 0;
+	i = 0;
+	ope = 0;
 	setbuf(stdout, NULL);
-	d.a = a_arr;
-	d.b = b_arr;
-	d.size_a = 15;
-	d.size_b = 0;
 	printf("Init a and b:\n");
-	show(&d);
-	while (calc_disorder(d.a, d.size_a) > 0) // Tri a bulle test. 
+	show(data);
+	while (calc_disorder(data->a, data->size_a) > 0)
 	{
-		if (d.a[0] > d.a[1]) // Si la premiere valeur de la stack est superieur a la deuxieme valeur de la stack
+		if (data->a[0] > data->a[1])
 		{
-			step(&d, SA); // Swap
-			ope++;		  // Incrementation du compteur d'operation
+			step(data, SA);
+			ope++;
 		}
-		step(&d, RA); // On remonte de 1 tout les elements de la stack. (le Premier element de la stack passe en dernier)
-		ope++; // Incrementation du compteur d'operation
+		step(data, RA);
+		ope++;
 		i++;
-		if(i == d.size_a - 1) // si i est arriver a la fin de la stack, on le remet au debut.
+		if (i == data->size_a - 1)
 		{
-			step(&d, RA);
+			step(data, RA);
 			ope++;
 			i = 0;
 		}
 	}
-	printf("%d\n", ope);
-	return (0);
+	printf("%d operations\n", ope);
+	free(data->b);
 }
