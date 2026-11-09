@@ -34,14 +34,8 @@ typedef struct s_data
 	int			*b;
 	int			size_a;
 	int			size_b;
-	int			n;
-	float		disorder;
 	int			flag;
-	const char	*complexity;
-	int			bench;
-	int			count[11];
-	t_op		*ops;
-	int			ops_len;
+	int			count[0];
 }	t_data;
 
 void	stack_swap(int *arr, int size);
@@ -53,5 +47,8 @@ float	calc_disorder(int *a, int size);
 int		ft_atoi(const char *nptr);
 int		parse_args(int ac, char **av, t_data *data);
 void	buble_sort(t_data *data);
+void	ft_chunck_based(t_data *data);
+void	show(t_data *d);
+void	step(t_data *d, t_op op);
 
 #endif

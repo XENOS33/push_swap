@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 21:04:37 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 01:57:06 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/09 14:47:08 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,8 @@ int	is_num(char **av)
 	{
 		while (av[i][j])
 		{
+			if (av[i][j] == '-')
+				j++;
 			if (av[i][j] < '0' || av[i][j] > '9')
 				return (1);
 			j++;
@@ -86,7 +88,7 @@ int	parse_args(int ac, char **av, t_data *data)
 	count_numbers = 0;
 	i = 1;
 	count_flag = 0;
-	if (ac > 2)
+	if (ac >= 2)
 	{
 		while (av[i])
 		{
@@ -104,6 +106,8 @@ int	parse_args(int ac, char **av, t_data *data)
 			return (1);
 		i = 0;
 		count_numbers = ac - 1 - count_flag;
+		if (count_numbers < 2)
+			return (1);
 		data->size_a = count_numbers;
 		data->a = malloc(sizeof(int) * count_numbers);
 		if (!data->a)
