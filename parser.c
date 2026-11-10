@@ -37,8 +37,13 @@ int	legit_flag(char *av, t_data *data)
 {
 	int		i;
 	int		j;
-	char	*flags[5] = {"--simple", "--medium", "--complex", "--adaptive", "--bench"};
+	char	*flags[5];
 
+	flags[0] = "--simple";
+	flags[1] = "--medium";
+	flags[2] = "--complex";
+	flags[3] = "--adaptive";
+	flags[4] = "--bench";
 	i = 0;
 	j = 0;
 	while (i < 5)
@@ -136,7 +141,7 @@ int	parse_args(int ac, char **av, t_data *data)
 			return (1);
 		strcopy(&av[count_flag + 1], data);
 		if (check_double(data->a, data->size_a) == 1)
-			return (1);		
+			return (1);
 	}
 	return (0);
 }

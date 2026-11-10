@@ -48,12 +48,12 @@ static void	print_op(int op)
 	const char	*type;
 	int			i;
 
-    type = op_type(op);
-    if (!type)
+	type = op_type(op);
+	if (!type)
 		return;
 	i = 0;
 	while (type[i])
-        i++;
+		i++;
 	write(1, type, i);
 	write(1, "\n", 1);
 }
@@ -62,7 +62,7 @@ void	do_op(t_data *data, int op)
 {
 	if (op < SA || op > RRR)
 		return ;
-    op_exec(data, op);
-    data->count[op]++;
-    print_op(op);
+	op_exec(data, op);
+	data->count[op]++;
+	print_op(op);
 }

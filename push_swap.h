@@ -5,7 +5,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-//Operation
+/* Operations */
 # define SA 0
 # define SB 1
 # define SS 2
@@ -20,7 +20,7 @@
 
 # define OP_COUNT 11
 
-//Strategies
+/* Strategies */
 # define SIMPLE 0
 # define MEDIUM 1
 # define COMPLEX 2
@@ -43,29 +43,29 @@ typedef struct s_data
 	char		*strat;
 }	t_data;
 
-// Stack operations
-void    stack_swap(int *arr, int size);
-void    stack_push(int *src, int *src_size, int *dst, int *dst_size);
-void    stack_rotate(int *arr, int size);
-void    stack_rrotate(int *arr, int size);
+/* Stack operations */
+void	stack_swap(int *arr, int size);
+void	stack_push(int *src, int *src_size, int *dst, int *dst_size);
+void	stack_rotate(int *arr, int size);
+void	stack_rrotate(int *arr, int size);
 
-// Push_swap operations
-void    do_op(t_data *data, int op);
+/* Push_swap operations */
+void	do_op(t_data *data, int op);
 
-// Parsing
-int     parse_args(int ac, char **av, t_data *data);
-int     ft_atoi(const char *nptr);
+/* Parsing */
+int		parse_args(int ac, char **av, t_data *data);
+int		ft_atoi(const char *nptr);
 
-// Disorder
-void   calc_disorder(int *a, int size, t_data *data);
+/* Disorder */
+void	calc_disorder(int *a, int size, t_data *data);
 
-// Sorting algorithms
-void    buble_sort(t_data *data);
-void    ft_chunck_based(t_data *data);
+/* Sorting algorithms */
+void	buble_sort(t_data *data);
+void	ft_chunck_based(t_data *data);
 
-// Display
-void    show(t_data *data);
-void    step(t_data *data, int op);
+/* Display */
+void	show(t_data *data);
+void	step(t_data *data, int op);
 void	bench(t_data *data);
 
 #endif

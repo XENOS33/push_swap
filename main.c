@@ -6,7 +6,7 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 22:53:46 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/10 01:24:39 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,18 +45,21 @@ int	main(int argc, char **argv)
 	data->b = NULL;
 	data->size_a = 0;
 	data->size_b = 0;
+	data->bench = 0;
+	data->max_flag = 0;
+	data->total_count = 0;
 	data->flag = ADAPTIVE;
 	i = 0;
 	while (i < OP_COUNT)
-    {
-        data->count[i] = 0;
-        i++;
-    }
+	{
+		data->count[i] = 0;
+		i++;
+	}
 	if (parse_args(argc, argv, data) == 1)
 	{
 		write(2, "Error\n", 6);
 		free(data->a);
-    	free(data->b);
+		free(data->b);
 		free(data);
 		return (1);
 	}
