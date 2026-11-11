@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/10 01:24:39 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/11 23:25:29 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static void	select_algorithm(t_data *data, float disorder)
 		else if (disorder < 0.5f)
 			ft_chunck_based(data);
 		else
-			buble_sort(data);
+			ft_chunck_based(data);
 	}
 }
 

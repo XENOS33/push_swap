@@ -29,18 +29,18 @@
 
 typedef struct s_data
 {
+	char		*strat;
+	int			count[OP_COUNT];
 	int			*a;
-	int			bench;
 	int			*b;
+	int			bench;
 	int			size_a;
 	int			size_b;
 	int			flag;
 	int			max_flag;
+	int			total_count;
 	float		disorder;
 	float		start_disorder;
-	int			total_count;
-	int			count[OP_COUNT];
-	char		*strat;
 }	t_data;
 
 /* Stack operations */
@@ -62,6 +62,7 @@ void	calc_disorder(int *a, int size, t_data *data);
 /* Sorting algorithms */
 void	buble_sort(t_data *data);
 void	ft_chunck_based(t_data *data);
+void	ft_radix(t_data *data);
 
 /* Display */
 void	show(t_data *data);

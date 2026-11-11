@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   chunck_based_algo.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:25:49 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/10 01:11:33 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/12 00:09:07 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	count_chunck(t_data *data)
 	int i;
 
 	i = 1;
-	while ((i + 1) * (i + 1) <= data->size_a)
+	while (i * i < data->size_a)
 		i++;
 	return (i / 2);
 }
@@ -73,6 +73,8 @@ void	split_data(t_data *data)
 	int	i;
 
 	nb_chunks = count_chunck(data);
+	if (nb_chunks <= 0)
+		return ;
 	chunk_size = data->size_a / nb_chunks;
 	limit = chunk_size;
 	i = 0;
