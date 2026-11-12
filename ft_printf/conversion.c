@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 20:48:44 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/11 13:12:39 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/12 13:22:30 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static	int	p_char(int c)
 {
-	ft_putchar_fd(c, 1);
+	ft_putchar_fd(c);
 	return (1);
 }
 
@@ -22,7 +22,7 @@ static int	p_str(char *s)
 {
 	if (!s)
 		s = "(null)";
-	ft_putstr_fd(s, 1);
+	ft_putstr_fd(s);
 	return (ft_strlen(s));
 }
 
@@ -34,7 +34,7 @@ static int	p_nbr(int n)
 	str = ft_itoa(n);
 	if (!str)
 		return (0);
-	ft_putstr_fd(str, 1);
+	ft_putstr_fd(str);
 	len = ft_strlen(str);
 	free(str);
 	return (len);
@@ -47,7 +47,7 @@ static int	p_unsigned(unsigned int n)
 	count = 0;
 	if (n >= 10)
 		count += p_unsigned(n / 10);
-	ft_putchar_fd((n % 10) + '0', 1);
+	ft_putchar_fd((n % 10) + '0');
 	return (count + 1);
 }
 
@@ -58,7 +58,7 @@ static int ft_bin(unsigned int n)
 	count = 0;
 	if (n >= 2)
 		count += ft_bin(n / 2);
-	ft_putchar_fd((n % 2) + '0', 1);
+	ft_putchar_fd((n % 2) + '0');
 	return (count + 1);
 }
 
@@ -72,7 +72,7 @@ int	conversion(char c, va_list args)
 		return (p_nbr(va_arg(args, int)));
 	if (c == '%')
 	{
-		ft_putchar_fd('%', 1);
+		ft_putchar_fd('%');
 		return (1);
 	}
 	if (c == 'u')

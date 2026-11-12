@@ -1,20 +1,13 @@
-
 CC = cc
 CFLAGS = -Wall -Werror -Wextra -g -fsanitize=undefined
 NAME = push_swap.a
+EXEC = push_swap
 
 OBJ_DIR = bin
+PRINTF_DIR = ft_printf
+PRINTF_LIB = $(PRINTF_DIR)/libftprintf.a
 
 SOURCES = \
-	ft_printf/ft_printf.c \
-	ft_printf/conversion.c \
-	ft_printf/src/ft_hex.c \
-	ft_printf/src/ft_itoa.c \
-	ft_printf/src/ft_putchar_fd.c \
-	ft_printf/src/ft_putstr_fd.c \
-	ft_printf/src/ft_strlen.c \
-	ft_printf/src/ft_calloc.c \
-	ft_printf/src/ft_bzero.c \
 	bench.c \
 	bubble_sort_alg.c \
 	chunck_based_algo.c \
@@ -27,20 +20,28 @@ SOURCES = \
 
 OBJECTS = $(addprefix $(OBJ_DIR)/, $(SOURCES:.c=.o))
 
-all: $(NAME)
+all: $(EXEC)
+
+$(EXEC): $(NAME) $(PRINTF_LIB)
+	$(CC) $(CFLAGS) $(NAME) $(PRINTF_LIB) -o $(EXEC)
 
 $(NAME): $(OBJECTS)
 	ar rcs $(NAME) $(OBJECTS)
+
+$(PRINTF_LIB):
+	$(MAKE) -C $(PRINTF_DIR)
 
 $(OBJ_DIR)/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
+	$(MAKE) -C $(PRINTF_DIR) clean
 	rm -rf $(OBJ_DIR)
 
 fclean: clean
-	rm -f $(NAME) a.out
+	$(MAKE) -C $(PRINTF_DIR) fclean
+	rm -f $(NAME) $(EXEC) a.out
 
 re: fclean all
 

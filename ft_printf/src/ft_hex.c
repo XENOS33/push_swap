@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 21:37:08 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/03 20:10:49 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/12 12:55:13 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static	int	p_point_hex(unsigned long n)
 	count = 0;
 	if (n >= 16)
 		count += p_point_hex(n / 16);
-	ft_putchar_fd(hex[n % 16], 1);
+	ft_putchar_fd(hex[n % 16]);
 	return (count + 1);
 }
 
@@ -37,7 +37,7 @@ int	p_hex(unsigned int n, char type)
 		hex = "0123456789abcdef";
 	if (n >= 16)
 		count += p_hex(n / 16, type);
-	ft_putchar_fd(hex[n % 16], 1);
+	ft_putchar_fd(hex[n % 16]);
 	return (count + 1);
 }
 
@@ -45,9 +45,9 @@ int	p_point(unsigned long n)
 {
 	if (n == 0)
 	{
-		ft_putstr_fd("(nil)", 1);
+		ft_putstr_fd("(nil)");
 		return (5);
 	}
-	ft_putstr_fd("0x", 1);
+	ft_putstr_fd("0x");
 	return (p_point_hex(n) + 2);
 }

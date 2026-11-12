@@ -6,15 +6,15 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 16:32:56 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/03 20:10:56 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/12 12:53:12 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-void	ft_putstr_fd(char *s, int fd)
+void	ft_putstr_fd(char *s)
 {
 	if (!s)
 		return ;
-	write(fd, s, ft_strlen(s));
+	write(2, s, ft_strlen(s));
 }

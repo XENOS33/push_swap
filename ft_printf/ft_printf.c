@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 20:50:23 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/11 15:48:47 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/12 13:20:25 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,14 +28,20 @@ int	ft_printf(const char *type, ...)
 	}
 	while (type[i])
 	{
-		if (type[i] == '%' && type[i + 1])
+		if (type[i] == '%' && type[i + 1] == '.'
+			&& type[i + 2] == '2' && type[i + 3] == 'f')
+		{
+			count += ft_float(va_arg(args, double));
+			i += 4;
+		}
+		else if (type[i] == '%' && type[i + 1])
 		{
 			count += conversion(type[i + 1], args);
 			i += 2;
 		}
 		else
 		{
-			count += write(1, &type[i], 1);
+			count += write(2, &type[i], 1);
 			i++;
 		}
 	}
