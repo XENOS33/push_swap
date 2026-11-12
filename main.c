@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/11 23:25:29 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/12 14:25:21 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static void	select_algorithm(t_data *data, float disorder)
 {
 	if (data->flag == SIMPLE)
-		buble_sort(data);
+		simple_min_max_extraction(data);
 	else if (data->flag == MEDIUM)
 		ft_chunck_based(data);
 	else if (data->flag == COMPLEX)
@@ -23,7 +23,7 @@ static void	select_algorithm(t_data *data, float disorder)
 	else if (data->flag == ADAPTIVE)
 	{
 		if (disorder < 0.2f)
-			buble_sort(data);
+			simple_min_max_extraction(data);
 		else if (disorder < 0.5f)
 			ft_chunck_based(data);
 		else

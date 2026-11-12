@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 19:57:45 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/12 12:51:39 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/12 14:53:18 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	bench(t_data *data)
 	int					i;
 	float					dis_res;
 	static const char	*strategy_names[] = {
-		"Simple O(n2)", "Medium O(n√n)", "Complex O(n log n)", "Adaptive", "bench"
+		"Simple / O(n2)", "Medium / O(n√n)", "Complex / O(n log n)", "Adaptive", "bench"
 	};
 
 	i = 0;

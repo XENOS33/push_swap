@@ -60,7 +60,7 @@ int		ft_atoi(const char *nptr);
 void	calc_disorder(int *a, int size, t_data *data);
 
 /* Sorting algorithms */
-void	buble_sort(t_data *data);
+void	simple_min_max_extraction(t_data *data);
 void	ft_chunck_based(t_data *data);
 void	ft_radix(t_data *data);
 
