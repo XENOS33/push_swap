@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 21:04:37 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/09 23:12:43 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/12 17:47:52 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,20 @@ int	check_double(int *a, int size)
 		i++;
 	}
 	return (0);
+}
+
+int        check_args(char **av)
+{
+    int    i;
+
+    i = 0;
+    while (av[i])
+    {
+        if (av[i][0] == '\0')
+            return (1);
+        i++;
+    }
+    return (0);
 }
 
 int	legit_flag(char *av, t_data *data)
@@ -80,6 +94,8 @@ int	is_num(char **av)
 	{
 		while (av[i][j])
 		{
+			while (av[i][j] == ' ')
+                j++;
 			if (av[i][j] == '-')
 				j++;
 			if (av[i][j] < '0' || av[i][j] > '9')
@@ -129,6 +145,8 @@ int	parse_args(int ac, char **av, t_data *data)
 		}
 		if (count_flag > 2)
 			return (1);
+		if (check_args(&av[i]) == 1)
+            return (1);
 		if (is_num(&av[count_flag + 1]) == 1)
 			return (1);
 		i = 0;
