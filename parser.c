@@ -6,7 +6,7 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 19:55:22 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/17 20:34:17 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/17 20:37:52 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -194,7 +194,6 @@ int	parser(char **av, t_data *data)
     while (tab[i])
     {
         data->a[i] = ft_atoi(tab[i]);
-        //printf("%d\n", data->a[i]);
         i++;
     }
 	return (0);
