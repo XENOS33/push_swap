@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/12 14:25:21 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/17 16:36:16 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	select_algorithm(t_data *data, float disorder)
 	else if (data->flag == MEDIUM)
 		ft_chunck_based(data);
 	else if (data->flag == COMPLEX)
-		ft_chunck_based(data);
+		ft_radix_sort(data);
 	else if (data->flag == ADAPTIVE)
 	{
 		if (disorder < 0.2f)
@@ -27,7 +27,7 @@ static void	select_algorithm(t_data *data, float disorder)
 		else if (disorder < 0.5f)
 			ft_chunck_based(data);
 		else
-			ft_chunck_based(data);
+			ft_radix_sort(data);
 	}
 }
 

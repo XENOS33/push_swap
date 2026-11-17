@@ -16,7 +16,8 @@ SOURCES = \
 	main.c \
 	parser.c \
 	push_swap_utils.c \
-	stack_ops.c
+	stack_ops.c \
+	ft_radix_sort.c
 
 OBJECTS = $(addprefix $(OBJ_DIR)/, $(SOURCES:.c=.o))
 

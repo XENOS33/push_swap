@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:25:49 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/12 00:09:07 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/17 17:11:27 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ void	split_data(t_data *data)
 	}
 }
 
-void	normalize(t_data *data)
+static void	normalize(t_data *data)
 {
 	int	*rank;
 	int	i;
@@ -103,25 +103,20 @@ void	normalize(t_data *data)
 	rank = malloc(sizeof(int) * data->size_a);
 	if (!rank)
 		return ;
-	i = 0;
-	while (i < data->size_a)
+	i = -1;
+	while (++i < data->size_a)
 	{
 		rank[i] = 0;
-		j = 0;
-		while (j < data->size_a)
+		j = -1;
+		while (++j < data->size_a)
 		{
 			if (data->a[j] < data->a[i])
 				rank[i]++;
-			j++;
 		}
-		i++;
 	}
-	i = 0;
-	while (i < data->size_a)
-	{
+	i = -1;
+	while (++i < data->size_a)
 		data->a[i] = rank[i];
-		i++;
-	}
 	free(rank);
 }
 
