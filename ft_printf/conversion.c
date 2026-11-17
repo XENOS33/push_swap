@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 20:48:44 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/12 13:22:30 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/17 18:43:34 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,17 +51,6 @@ static int	p_unsigned(unsigned int n)
 	return (count + 1);
 }
 
-static int ft_bin(unsigned int n)
-{
-	int		count;
-
-	count = 0;
-	if (n >= 2)
-		count += ft_bin(n / 2);
-	ft_putchar_fd((n % 2) + '0');
-	return (count + 1);
-}
-
 int	conversion(char c, va_list args)
 {
 	if (c == 'c')
@@ -82,6 +71,6 @@ int	conversion(char c, va_list args)
 	if (c == 'p')
 		return (p_point((unsigned long)va_arg(args, void *)));
 	if (c == 'b')
-		return(ft_bin(va_arg(args, unsigned int)));
+		return (ft_bin(va_arg(args, unsigned int)));
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:25:49 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/17 17:11:27 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/17 18:03:36 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	max_b(t_data *data)
 {
-	int i;
-	int max;
+	int	i;
+	int	max;
 
 	i = 0;
 	max = 0;
@@ -30,7 +30,7 @@ int	max_b(t_data *data)
 
 void	stack_back(t_data *data)
 {
-	int max;
+	int	max;
 
 	while (data->size_b > 0)
 	{
@@ -58,13 +58,14 @@ void	stack_back(t_data *data)
 
 int	count_chunck(t_data *data)
 {
-	int i;
+	int	i;
 
 	i = 1;
 	while (i * i < data->size_a)
 		i++;
 	return (i / 2);
 }
+
 void	split_data(t_data *data)
 {
 	int	nb_chunks;
@@ -94,39 +95,13 @@ void	split_data(t_data *data)
 	}
 }
 
-static void	normalize(t_data *data)
-{
-	int	*rank;
-	int	i;
-	int	j;
-
-	rank = malloc(sizeof(int) * data->size_a);
-	if (!rank)
-		return ;
-	i = -1;
-	while (++i < data->size_a)
-	{
-		rank[i] = 0;
-		j = -1;
-		while (++j < data->size_a)
-		{
-			if (data->a[j] < data->a[i])
-				rank[i]++;
-		}
-	}
-	i = -1;
-	while (++i < data->size_a)
-		data->a[i] = rank[i];
-	free(rank);
-}
-
 void	ft_chunck_based(t_data *data)
 {
 	data->b = malloc(sizeof(int) * data->size_a);
 	if (!data->b)
 		return ;
 	data->size_b = 0;
-	normalize(data);
+	ft_normalize(data);
 	split_data(data);
 	stack_back(data);
 }

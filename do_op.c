@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   do_op.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 22:10:50 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/09 22:42:05 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/17 18:09:22 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static void	print_op(int op)
 
 	type = op_type(op);
 	if (!type)
-		return;
+		return ;
 	i = 0;
 	while (type[i])
 		i++;

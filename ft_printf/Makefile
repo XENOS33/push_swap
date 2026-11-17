@@ -13,7 +13,8 @@ SOURCES = \
 	src/ft_strlen.c \
 	src/ft_calloc.c \
 	src/ft_bzero.c \
-	src/ft_float.c
+	src/ft_float.c \
+	src/ft_bin.c
 
 OBJECTS = $(SOURCES:.c=.o)
 

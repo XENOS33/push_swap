@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 20:57:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/12 13:20:47 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/17 18:47:00 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,6 @@ void	ft_bzero(void *s, size_t n);
 int		p_hex(unsigned int n, char type);
 int		p_point(unsigned long n);
 int		ft_float(double n);
+int		ft_bin(unsigned int n);
 
 #endif

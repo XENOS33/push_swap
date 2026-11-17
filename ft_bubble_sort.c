@@ -1,40 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   disorder.c                                         :+:      :+:    :+:   */
+/*   ft_bubble_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/08 11:26:48 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/10 13:55:37 by clbranas         ###   ########.fr       */
+/*   Created: 2026/11/09 15:20:03 by clbranas          #+#    #+#             */
+/*   Updated: 2026/11/17 18:40:04 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	calc_disorder(int *a, int size, t_data *data)
+void	ft_bubble_sort(t_data *data)
 {
-	int		i;
-	int		j;
-	long	mistakes;
-	long	total_pairs;
+	int	i;
 
-	mistakes = 0;
-	total_pairs = 0;
-	i = 0;
-	while (i < size)
+	data->b = malloc(sizeof(int) * data->size_a);
+	if (!data->b)
+		return ;
+	data->size_b = 0;
+	while (data->disorder > 0)
 	{
-		j = i + 1;
-		while (j < size)
+		i = 0;
+		while (i < data->size_a - 1)
 		{
-			total_pairs++;
-			if (a[i] > a[j])
-				mistakes++;
-			j++;
+			if (data->a[0] > data->a[1])
+				do_op(data, SA);
+			do_op(data, RA);
+			i++;
 		}
-		i++;
+		do_op(data, RA);
+		ft_disorder(data->a, data->size_a, data);
 	}
-	if (total_pairs == 0)
-		data->disorder = 0.0f;
-	data->disorder = (float)mistakes / (float)total_pairs;
 }

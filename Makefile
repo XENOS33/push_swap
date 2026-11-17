@@ -9,15 +9,16 @@ PRINTF_LIB = $(PRINTF_DIR)/libftprintf.a
 
 SOURCES = \
 	bench.c \
-	simple_min_max_extraction.c \
+	ft_bubble_sort.c \
 	chunck_based_algo.c \
-	disorder.c \
+	ft_disorder.c \
 	do_op.c \
 	main.c \
 	parser.c \
 	push_swap_utils.c \
 	stack_ops.c \
-	ft_radix_sort.c
+	ft_radix_sort.c \
+	ft_normalise.c
 
 OBJECTS = $(addprefix $(OBJ_DIR)/, $(SOURCES:.c=.o))
 

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/17 18:39:32 by clbranas          #+#    #+#             */
+/*   Updated: 2026/11/17 18:39:33 by clbranas         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -57,10 +69,10 @@ int		parse_args(int ac, char **av, t_data *data);
 int		ft_atoi(const char *nptr);
 
 /* Disorder */
-void	calc_disorder(int *a, int size, t_data *data);
+void	ft_disorder(int *a, int size, t_data *data);
 
 /* Sorting algorithms */
-void	simple_min_max_extraction(t_data *data);
+void	ft_bubble_sort(t_data *data);
 void	ft_chunck_based(t_data *data);
 void	ft_radix_sort(t_data *data);
 
@@ -68,5 +80,7 @@ void	ft_radix_sort(t_data *data);
 void	show(t_data *data);
 void	step(t_data *data, int op);
 void	bench(t_data *data);
+
+void	ft_normalize(t_data *data);
 
 #endif

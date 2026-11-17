@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:53:05 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/17 17:11:42 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/17 18:03:53 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,32 +23,6 @@ static int	count_bits(int n)
 		count++;
 	}
 	return (count);
-}
-
-static void	normalize(t_data *data)
-{
-	int	*rank;
-	int	i;
-	int	j;
-
-	rank = malloc(sizeof(int) * data->size_a);
-	if (!rank)
-		return ;
-	i = -1;
-	while (++i < data->size_a)
-	{
-		rank[i] = 0;
-		j = -1;
-		while (++j < data->size_a)
-		{
-			if (data->a[j] < data->a[i])
-				rank[i]++;
-		}
-	}
-	i = -1;
-	while (++i < data->size_a)
-		data->a[i] = rank[i];
-	free(rank);
 }
 
 static void	ft_radix_op(t_data *data, int max_bits, int bit, int size)
@@ -84,7 +58,7 @@ void	ft_radix_sort(t_data *data)
 	if (!data->b)
 		return ;
 	data->size_b = 0;
-	normalize(data);
+	ft_normalize(data);
 	size = data->size_a;
 	max_bits = count_bits(size - 1);
 	bit = 0;
