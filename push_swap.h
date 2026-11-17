@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 18:39:32 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/17 18:39:33 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/17 20:16:14 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ typedef struct s_data
 	int			flag;
 	int			max_flag;
 	int			total_count;
+    int  malloc_a;
 	float		disorder;
 	float		start_disorder;
 }	t_data;
@@ -65,8 +66,9 @@ void	stack_rrotate(int *arr, int size);
 void	do_op(t_data *data, int op);
 
 /* Parsing */
-int		parse_args(int ac, char **av, t_data *data);
+int		parser(char **av, t_data *data);
 int		ft_atoi(const char *nptr);
+char	**ft_split(char const *s, char c);
 
 /* Disorder */
 void	ft_disorder(int *a, int size, t_data *data);

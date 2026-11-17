@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/17 18:36:49 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/17 20:07:45 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ int	main(int argc, char **argv)
 	if (!data)
 		return (1);
 	ft_init(data);
-	if (parse_args(argc, argv, data) == 1)
+	if (parser(&argv[1], data) == 1)
 	{
 		write(2, "Error\n", 6);
 		free(data->a);
