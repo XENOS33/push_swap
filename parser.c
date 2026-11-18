@@ -175,6 +175,8 @@ int	parser(char **av, t_data *data)
 	if (check_double(tab) == 1)
 		return (1);
 	i = 0;
+	data->size_a = data->malloc_a;
+	data->a = malloc (sizeof(int) * data->malloc_a);
 	while (tab[i])
 	{
 		if (tab[i][0] == '-' && tab[i][1] == '-')
@@ -185,16 +187,9 @@ int	parser(char **av, t_data *data)
 		else {
 			if (is_num(tab[i]) == 1)
 				return (1);
+			data->a[i] = ft_atoi(tab[i]);
 		}
 		i++;
 	}
-    data->size_a = data->malloc_a;
-    data->a = malloc(sizeof(int) * data->malloc_a);
-    i = 0;
-    while (tab[i])
-    {
-        data->a[i] = ft_atoi(tab[i]);
-        i++;
-    }
 	return (0);
 }
