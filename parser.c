@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 19:55:22 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/17 20:37:52 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/18 13:00:49 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,8 @@ int	file_tab(char **tmp, char ***tab, t_data *data)
 	while (tmp[j] != NULL)
 	{
 		(*tab)[i] = tmp[j];
-        data->malloc_a++;
+		if ((tmp[j][0] != '-') || (tmp[j][1] != '-'))
+			data->malloc_a++;
 		i++;
 		j++;
 	}
@@ -153,13 +154,16 @@ int	check_empty(char *av)
 	return (0);
 }
 
+#include <stdio.h>
+
 int	parser(char **av, t_data *data)
 {
 	int i;
+	int j;
 	char **tab;
 	char **tmp;
 
-    i = 0;
+	i = 0;
 	tab = malloc(sizeof(char *) * (count_caractere_argument(av) + 1));
 	tab[i] = NULL;
 	if (!tab)
@@ -175,6 +179,7 @@ int	parser(char **av, t_data *data)
 	if (check_double(tab) == 1)
 		return (1);
 	i = 0;
+	j = 0;
 	data->size_a = data->malloc_a;
 	data->a = malloc (sizeof(int) * data->malloc_a);
 	while (tab[i])
@@ -184,12 +189,21 @@ int	parser(char **av, t_data *data)
 			if (legit_flag(tab[i], data) == 1)
 				return (1);
 		}
-		else {
+		else
+		{
 			if (is_num(tab[i]) == 1)
 				return (1);
-			data->a[i] = ft_atoi(tab[i]);
+			data->a[j] = ft_atoi(tab[i]);
+			j++;
 		}
 		i++;
 	}
+	i = 0;
+	//while (i < data->size_a)
+	//{
+	//	printf("%d\n", data->a[i]);
+	//	i++;
+	//}
+	//printf("SIZE = %d\n", data->size_a);
 	return (0);
 }
