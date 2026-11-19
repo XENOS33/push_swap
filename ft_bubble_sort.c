@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:20:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/17 18:40:04 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/19 14:43:24 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	ft_bubble_sort(t_data *data)
 {
 	int	i;
 
-	data->b = malloc(sizeof(long) * data->size_a);
+	data->b = malloc(sizeof(int) * data->size_a);
 	if (!data->b)
 		return ;
 	data->size_b = 0;

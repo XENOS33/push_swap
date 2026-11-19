@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/19 14:21:26 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/19 15:08:46 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,10 +55,9 @@ static void	ft_init(t_data *data)
 
 int	main(int argc, char **argv)
 {
+	if (argc < 2)
+		return (0);
 	t_data	*data;
-
-	if (argc < 3)
-        return (0);
 	data = malloc(sizeof(t_data));
 	if (!data)
 		return (1);

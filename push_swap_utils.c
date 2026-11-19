@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:29:08 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/19 13:44:52 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/19 14:51:25 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-long	ft_atoi(const char *nptr)
+int	ft_atoi(const char *nptr)
 {
 	long	result;
 	int		i;
@@ -35,9 +35,9 @@ long	ft_atoi(const char *nptr)
 	}
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
+		//if (result > (2147483647 - nptr[i]) / 10 || result > (-2147483648 - nptr[i]) / 10)
+			//return (1);
 		result = (result * 10) + nptr[i] - '0';
-		if (result * sign > 2147483647 || result * sign < -2147483648)
-			return (1);
 		i++;
 	}
 	return (result * sign);

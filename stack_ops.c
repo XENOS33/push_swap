@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   stack_ops.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 22:04:09 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/09 23:39:30 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/19 14:50:47 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	stack_swap(long *arr, long size)
+void	stack_swap(int *arr, int size)
 {
-	long	tmp;
+	int	tmp;
 
 	if (size < 2)
 		return ;
@@ -23,10 +23,10 @@ void	stack_swap(long *arr, long size)
 	arr[1] = tmp;
 }
 
-void	stack_push(long *src, long *src_size, long *dst, long *dst_size)
+void	stack_push(int *src, int *src_size, int *dst, int *dst_size)
 {
-	long	tmp;
-	long	i;
+	int	tmp;
+	int	i;
 
 	if (*src_size == 0)
 		return ;
@@ -48,10 +48,10 @@ void	stack_push(long *src, long *src_size, long *dst, long *dst_size)
 	(*dst_size)++;
 }
 
-void	stack_rotate(long *arr, long size)
+void	stack_rotate(int *arr, int size)
 {
-	long	tmp;
-	long	i;
+	int	tmp;
+	int	i;
 
 	if (size < 2)
 		return ;
@@ -65,10 +65,10 @@ void	stack_rotate(long *arr, long size)
 	arr[size - 1] = tmp;
 }
 
-void	stack_rrotate(long *arr, long size)
+void	stack_rrotate(int *arr, int size)
 {
-	long	tmp;
-	long	i;
+	int	tmp;
+	int	i;
 
 	if (size < 2)
 		return ;
