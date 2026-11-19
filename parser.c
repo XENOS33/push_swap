@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 19:55:22 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/18 13:00:49 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/19 13:56:34 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
+/*
 int	ft_strcmp(char *s1, char *s2)
 {
 	int	i;
@@ -24,9 +24,9 @@ int	ft_strcmp(char *s1, char *s2)
 		i++;
 	}
 	return (1);
-}
+}*/
 
-int	check_double(char **a)
+long	check_double(long *a, long size_a)
 {
 	int	i;
 	int	j;
@@ -34,12 +34,12 @@ int	check_double(char **a)
 	i = 0;
 	if (!a)
 		return (1);
-	while (a[i])
+	while (i < size_a)
 	{
 		j = i + 1;
-		while (a[j])
+		while (j < size_a)
 		{
-			if (ft_strcmp(a[i], a[j]))
+			if (a[i] == a[j])
 				return (1);
 			j++;
 		}
@@ -70,7 +70,7 @@ size_t	count_caractere_argument(char **av)
 	return (count);
 }
 
-int	file_tab(char **tmp, char ***tab, t_data *data)
+long	file_tab(char **tmp, char ***tab, t_data *data)
 {
 	int	i;
 	int	j;
@@ -176,12 +176,10 @@ int	parser(char **av, t_data *data)
 		file_tab(tmp, &tab, data);
 		i++;
 	}
-	if (check_double(tab) == 1)
-		return (1);
 	i = 0;
 	j = 0;
 	data->size_a = data->malloc_a;
-	data->a = malloc (sizeof(int) * data->malloc_a);
+	data->a = malloc (sizeof(long) * data->malloc_a);
 	while (tab[i])
 	{
 		if (tab[i][0] == '-' && tab[i][1] == '-')
@@ -192,12 +190,18 @@ int	parser(char **av, t_data *data)
 		else
 		{
 			if (is_num(tab[i]) == 1)
-				return (1);
+			{
+            	return (1);
+            }
 			data->a[j] = ft_atoi(tab[i]);
+            if (data->a[j] > 2147483647L || data->a[j] < -2147483648L)
+                return (1);
 			j++;
 		}
 		i++;
 	}
+    if (check_double(data->a, data->size_a) == 1)
+            	return (1);
 	i = 0;
 	//while (i < data->size_a)
 	//{

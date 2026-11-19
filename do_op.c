@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   do_op.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 22:10:50 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/17 18:09:22 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/19 13:57:05 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <unistd.h>
 
-static const char	*op_type(int op)
+static const char	*op_type(long op)
 {
 	static const char	*names[] = {"sa", "sb", "ss", "pa", "pb", "ra",
 		"rb", "rr", "rra", "rrb", "rrr"};
@@ -23,7 +23,7 @@ static const char	*op_type(int op)
 	return (names[op]);
 }
 
-static void	op_exec(t_data *data, int op)
+static void	op_exec(t_data *data, long op)
 {
 	if (op == SA || op == SS)
 		stack_swap(data->a, data->size_a);
@@ -43,7 +43,7 @@ static void	op_exec(t_data *data, int op)
 		stack_rrotate(data->b, data->size_b);
 }
 
-static void	print_op(int op)
+static void	print_op(long op)
 {
 	const char	*type;
 	int			i;
@@ -58,7 +58,7 @@ static void	print_op(int op)
 	write(1, "\n", 1);
 }
 
-void	do_op(t_data *data, int op)
+void	do_op(t_data *data, long op)
 {
 	if (op < SA || op > RRR)
 		return ;

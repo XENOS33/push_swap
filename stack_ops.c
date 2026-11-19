@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-void	stack_swap(int *arr, int size)
+void	stack_swap(long *arr, long size)
 {
-	int	tmp;
+	long	tmp;
 
 	if (size < 2)
 		return ;
@@ -23,10 +23,10 @@ void	stack_swap(int *arr, int size)
 	arr[1] = tmp;
 }
 
-void	stack_push(int *src, int *src_size, int *dst, int *dst_size)
+void	stack_push(long *src, long *src_size, long *dst, long *dst_size)
 {
-	int	tmp;
-	int	i;
+	long	tmp;
+	long	i;
 
 	if (*src_size == 0)
 		return ;
@@ -48,10 +48,10 @@ void	stack_push(int *src, int *src_size, int *dst, int *dst_size)
 	(*dst_size)++;
 }
 
-void	stack_rotate(int *arr, int size)
+void	stack_rotate(long *arr, long size)
 {
-	int	tmp;
-	int	i;
+	long	tmp;
+	long	i;
 
 	if (size < 2)
 		return ;
@@ -65,10 +65,10 @@ void	stack_rotate(int *arr, int size)
 	arr[size - 1] = tmp;
 }
 
-void	stack_rrotate(int *arr, int size)
+void	stack_rrotate(long *arr, long size)
 {
-	int	tmp;
-	int	i;
+	long	tmp;
+	long	i;
 
 	if (size < 2)
 		return ;

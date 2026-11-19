@@ -6,13 +6,13 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:29:08 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/17 20:02:59 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/19 13:44:52 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_atoi(const char *nptr)
+long	ft_atoi(const char *nptr)
 {
 	long	result;
 	int		i;
@@ -21,6 +21,10 @@ int	ft_atoi(const char *nptr)
 	i = 0;
 	sign = 1;
 	result = 0;
+    while (nptr[i] == '0')
+    {    
+        i++;
+    }
 	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == ' ')
 		i++;
 	if (nptr[i] == '+' || nptr[i] == '-')

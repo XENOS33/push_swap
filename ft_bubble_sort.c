@@ -16,7 +16,7 @@ void	ft_bubble_sort(t_data *data)
 {
 	int	i;
 
-	data->b = malloc(sizeof(int) * data->size_a);
+	data->b = malloc(sizeof(long) * data->size_a);
 	if (!data->b)
 		return ;
 	data->size_b = 0;

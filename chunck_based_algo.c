@@ -97,7 +97,7 @@ void	split_data(t_data *data)
 
 void	ft_chunck_based(t_data *data)
 {
-	data->b = malloc(sizeof(int) * data->size_a);
+	data->b = malloc(sizeof(long) * data->size_a);
 	if (!data->b)
 		return ;
 	data->size_b = 0;

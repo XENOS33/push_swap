@@ -6,7 +6,7 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 18:39:32 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/17 20:16:14 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/11/19 13:53:26 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,36 +42,36 @@
 typedef struct s_data
 {
 	char		*strat;
-	int			count[OP_COUNT];
-	int			*a;
-	int			*b;
-	int			bench;
-	int			size_a;
-	int			size_b;
-	int			flag;
-	int			max_flag;
-	int			total_count;
-    int  malloc_a;
+	long			count[OP_COUNT];
+	long		*a;
+	long			*b;
+	long			bench;
+	long			size_a;
+	long			size_b;
+	long			flag;
+	long			max_flag;
+	long			total_count;
+    long         malloc_a;
 	float		disorder;
 	float		start_disorder;
 }	t_data;
 
 /* Stack operations */
-void	stack_swap(int *arr, int size);
-void	stack_push(int *src, int *src_size, int *dst, int *dst_size);
-void	stack_rotate(int *arr, int size);
-void	stack_rrotate(int *arr, int size);
+void	stack_swap(long *arr, long size);
+void	stack_push(long *src, long *src_size, long *dst, long *dst_size);
+void	stack_rotate(long *arr, long size);
+void	stack_rrotate(long *arr, long size);
 
 /* Push_swap operations */
-void	do_op(t_data *data, int op);
+void	do_op(t_data *data, long op);
 
 /* Parsing */
 int		parser(char **av, t_data *data);
-int		ft_atoi(const char *nptr);
+long	ft_atoi(const char *nptr);
 char	**ft_split(char const *s, char c);
 
 /* Disorder */
-void	ft_disorder(int *a, int size, t_data *data);
+void	ft_disorder(long *a, long size, t_data *data);
 
 /* Sorting algorithms */
 void	ft_bubble_sort(t_data *data);

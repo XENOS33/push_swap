@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_disorder.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 11:26:48 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/17 18:28:10 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/19 13:57:26 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_disorder(int *a, int size, t_data *data)
+void	ft_disorder(long *a, long size, t_data *data)
 {
 	int		i;
 	int		j;
