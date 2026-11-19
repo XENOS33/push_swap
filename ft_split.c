@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:18:52 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/19 16:26:43 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/19 16:48:29 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,19 +41,29 @@ static char	*get_word(char const *s, size_t start, size_t end)
 		return (NULL);
 	i = 0;
 	while (start < end)
-		word[i++] = s[start++];
+	{
+		word[i] = s[start];
+		i++;
+		start++;
+	}
 	word[i] = '\0';
 	return (word);
 }
 
-static void	free_split(char **result, size_t count)
+static void	free_split(char **result)
 {
-	while (count > 0)
-		free(result[--count]);
+	size_t	i;
+
+	i = 0;
+	while (result[i])
+	{
+		free(result[i]);
+		i++;
+	}
 	free(result);
 }
 
-static char	**fill(char **result, char const *s, char c)
+static int	fill(char **result, char const *s, char c)
 {
 	size_t	i;
 	size_t	start;
@@ -72,21 +82,29 @@ static char	**fill(char **result, char const *s, char c)
 		{
 			result[count] = get_word(s, start, i);
 			if (!result[count])
-				return (free_split(result, count), NULL);
+				return (1);
 			count++;
 		}
 	}
-	return (result);
+	result[count] = NULL;
+	return (0);
 }
 
 char	**ft_split(char const *s, char c)
 {
 	char	**result;
+	int 	ret;
 
 	if (!s)
 		return (NULL);
 	result = malloc((count_words(s, c) + 1) * sizeof(char *));
 	if (!result)
 		return (NULL);
-	return (fill(result, s, c));
+	ret = fill(result, s, c);
+	if (ret == 1)
+	{
+		free_split(result);
+		return (NULL);
+	}
+	return (result);
 }
