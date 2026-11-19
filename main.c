@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/19 15:08:46 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/19 16:26:37 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static void	ft_init(t_data *data)
 	i = 0;
 	data->a = NULL;
 	data->b = NULL;
-    data->malloc_a = 0;
+	data->malloc_a = 0;
 	data->size_a = 0;
 	data->size_b = 0;
 	data->bench = 0;
@@ -55,9 +55,10 @@ static void	ft_init(t_data *data)
 
 int	main(int argc, char **argv)
 {
+	t_data	*data;
+
 	if (argc < 2)
 		return (0);
-	t_data	*data;
 	data = malloc(sizeof(t_data));
 	if (!data)
 		return (1);

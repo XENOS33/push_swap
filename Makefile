@@ -18,7 +18,9 @@ SOURCES = \
 	push_swap_utils.c \
 	stack_ops.c \
 	ft_radix_sort.c \
-	ft_normalise.c
+	ft_normalise.c \
+	ft_parser_utils.c \
+	ft_split.c
 
 OBJECTS = $(addprefix $(OBJ_DIR)/, $(SOURCES:.c=.o))
 

@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 18:39:32 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/19 14:48:05 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/19 16:26:41 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ typedef struct s_data
 	int			flag;
 	int			max_flag;
 	int			total_count;
-    int         malloc_a;
+	int			malloc_a;
 	float		disorder;
 	float		start_disorder;
 }	t_data;
@@ -68,6 +68,16 @@ void	do_op(t_data *data, long op);
 /* Parsing */
 int		parser(char **av, t_data *data);
 int		ft_atoi(const char *nptr);
+size_t	count_caractere_argument(char **av);
+char	**ft_split(char const *s, char c);
+int		is_num(char *tab);
+int		check_double(int *a, int size_a);
+int		check_empty(char *av);
+int		file_tab(char **tmp, char ***tab, t_data *data);
+int		legit_flag(char *av, t_data *data);
+int		check_empty(char *av);
+int		file_tab(char **tmp, char ***tab, t_data *data);
+void	free_tab(char **tab);
 char	**ft_split(char const *s, char c);
 
 /* Disorder */

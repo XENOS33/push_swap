@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 11:26:48 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/19 14:43:07 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/19 15:28:52 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,5 +36,6 @@ void	ft_disorder(int *a, int size, t_data *data)
 	}
 	if (total_pairs == 0)
 		data->disorder = 0.0f;
-	data->disorder = (float)mistakes / (float)total_pairs;
+	else
+		data->disorder = (float)mistakes / (float)total_pairs;
 }
