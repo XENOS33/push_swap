@@ -9,7 +9,7 @@ PRINTF_LIB = $(PRINTF_DIR)/libftprintf.a
 
 SOURCES = \
 	bench.c \
-	ft_bubble_sort.c \
+	ft_selection_sort.c \
 	chunck_based_algo.c \
 	ft_disorder.c \
 	do_op.c \

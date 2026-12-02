@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 18:39:32 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/19 16:26:41 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:54:27 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ char	**ft_split(char const *s, char c);
 void	ft_disorder(int *a, int size, t_data *data);
 
 /* Sorting algorithms */
-void	ft_bubble_sort(t_data *data);
+void	ft_selection_sort(t_data *data);
 void	ft_chunck_based(t_data *data);
 void	ft_radix_sort(t_data *data);
 

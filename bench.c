@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 19:57:45 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/19 14:28:15 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:52:36 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	bench(t_data *data)
 	while (++i < OP_COUNT)
 		data->total_count += data->count[i];
 	ft_printf("[bench] disorder: %.2f%%\n", data->start_disorder * 100);
-	ft_printf("[bench] stategy: %s", strategy_names[data->flag]);
+	ft_printf("[bench] strategy: %s", strategy_names[data->flag]);
 	if (data->flag == ADAPTIVE && data->start_disorder < 0.2f)
 		ft_printf(" / O(n2)");
 	else if (data->flag == ADAPTIVE && data->start_disorder < 0.5f)
