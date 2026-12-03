@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 18:39:32 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/19 16:26:41 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:26:36 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,5 +94,8 @@ void	step(t_data *data, int op);
 void	bench(t_data *data);
 
 void	ft_normalize(t_data *data);
+
+/* Bonus */
+void	do_op_bonus(t_data *data, long op);
 
 #endif

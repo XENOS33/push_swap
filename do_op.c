@@ -6,7 +6,7 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 22:10:50 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/19 13:57:05 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/12/03 19:26:13 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,4 +65,12 @@ void	do_op(t_data *data, long op)
 	op_exec(data, op);
 	data->count[op]++;
 	print_op(op);
+}
+
+void	do_op_bonus(t_data *data, long op)
+{
+	if (op < SA || op > RRR)
+		return ;
+	op_exec(data, op);
+	data->count[op]++;
 }
