@@ -1,4 +1,3 @@
-
 CC = cc
 CFLAGS = -Wall -Werror -Wextra -g
 NAME = libftprintf.a
@@ -19,18 +18,22 @@ SOURCES = \
 OBJECTS = $(SOURCES:.c=.o)
 
 all: $(NAME)
+	@:
 
 $(NAME): $(OBJECTS)
-	ar rcs $(NAME) $(OBJECTS)
+	@echo "  AR      $(NAME)"
+	@ar rcs $(NAME) $(OBJECTS)
 
-%.o: %.c ft_printf.h 
-	$(CC) $(CFLAGS) -c $< -o $@
+%.o: %.c ft_printf.h
+	@echo "  CC      $<"
+	@$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(OBJECTS)
+	@printf "\033[32m  CLEAN   \033[0m%s\n" "objects"
+	@rm -rf $(OBJECTS)
 
 fclean: clean
-	rm -f $(NAME)
+	@rm -f $(NAME)
 
 re: fclean all
 

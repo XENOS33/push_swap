@@ -25,27 +25,37 @@ SOURCES = \
 OBJECTS = $(addprefix $(OBJ_DIR)/, $(SOURCES:.c=.o))
 
 all: $(EXEC)
+	@:
 
 $(EXEC): $(NAME) $(PRINTF_LIB)
-	$(CC) $(CFLAGS) $(NAME) $(PRINTF_LIB) -o $(EXEC)
+	@printf "┏━┓╻ ╻┏━┓╻ ╻   ┏━┓╻ ╻┏━┓┏━┓\n"
+	@printf "┣━┛┃ ┃┗━┓┣━┫   ┗━┓┃╻┃┣━┫┣━┛\n"
+	@printf "╹  ┗━┛┗━┛╹ ╹╺━╸┗━┛┗┻┛╹ ╹╹  \n"
+	@printf "  LD      push_swap\n"
+	@$(CC) $(CFLAGS) $(NAME) $(PRINTF_LIB) -o $(EXEC)
 
 $(NAME): $(OBJECTS)
-	ar rcs $(NAME) $(OBJECTS)
+	@echo "  AR      $(NAME)"
+	@ar rcs $(NAME) $(OBJECTS)
 
 $(PRINTF_LIB):
-	$(MAKE) -C $(PRINTF_DIR)
+	@echo "  MAKE    $(PRINTF_DIR)"
+	@$(MAKE) --no-print-directory -C $(PRINTF_DIR)
 
 $(OBJ_DIR)/%.o: %.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@echo "  CC      $<"
+	@$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(MAKE) -C $(PRINTF_DIR) clean
-	rm -rf $(OBJ_DIR)
+	@printf "\033[32m  CLEAN   \033[0m%s\n" "$(OBJ_DIR)"
+	@$(MAKE) --no-print-directory -C $(PRINTF_DIR) clean
+	@rm -rf $(OBJ_DIR)
 
-fclean: clean
-	$(MAKE) -C $(PRINTF_DIR) fclean
-	rm -f $(NAME) $(EXEC) a.out
+fclean:
+	@printf "\033[32m  CLEAN   \033[0m%s\n" "$(OBJ_DIR)"
+	@$(MAKE) --no-print-directory -C $(PRINTF_DIR) fclean
+	@rm -rf $(OBJ_DIR) $(NAME) $(EXEC) a.out
 
 re: fclean all
 
