@@ -6,7 +6,7 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:23:55 by jucourbe          #+#    #+#             */
-/*   Updated: 2026/12/03 19:43:42 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/12/03 20:09:31 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,11 +111,11 @@ int main(int argc, char **argv)
     }
     if (check_sorting(data) == 1 || data->size_b != 0)
     {
-        write(1, "Ko\n", 3);
+        write(1, "KO\n", 3);
         return (0);
     }
     else
-        write(1, "Ok\n", 3);
+        write(1, "OK\n", 3);
     free(data->a);
 	free(data->b);
 	free(data);
