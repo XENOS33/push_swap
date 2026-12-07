@@ -3,10 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 18:39:32 by clbranas          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/12/02 17:54:27 by clbranas         ###   ########.fr       */
+=======
+/*   Updated: 2026/12/05 12:01:06 by mrburns          ###   ########.fr       */
+>>>>>>> origin/jucourbe
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,5 +98,9 @@ void	step(t_data *data, int op);
 void	bench(t_data *data);
 
 void	ft_normalize(t_data *data);
+
+/* Bonus */
+void	do_op_bonus(t_data *data, long op);
+int	ft_strncmp(const char *s1, const char *s2);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:29:08 by mrburns           #+#    #+#             */
-/*   Updated: 2026/11/19 16:20:30 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:00:50 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,4 +59,16 @@ size_t	count_caractere_argument(char **av)
 		i++;
 	}
 	return (count);
+}
+
+int	ft_strncmp(const char *s1, const char *s2)
+{
+	size_t	i;
+
+	i = 0;
+	while (s1[i] && s2[i] && s1[i] == s2[i])
+		i++;
+	if (s1[i] == '\0' && (s2[i] == '\0' || s2[i] == '\n'))
+		return (0);
+	return (1);
 }
