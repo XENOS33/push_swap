@@ -6,7 +6,7 @@
 /*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 18:39:32 by clbranas          #+#    #+#             */
-/*   Updated: 2026/12/03 19:26:36 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/12/05 12:01:06 by mrburns          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,5 +97,6 @@ void	ft_normalize(t_data *data);
 
 /* Bonus */
 void	do_op_bonus(t_data *data, long op);
+int	ft_strncmp(const char *s1, const char *s2);
 
 #endif
