@@ -29,10 +29,11 @@ $(NAME): $(OBJECTS)
 	@$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	@printf "\033[32m  CLEAN   \033[0m%s\n" "objects"
+	@printf "\033[32m  CLEAN   \033[0m%s\n" "ft_printf objects"
 	@rm -rf $(OBJECTS)
 
 fclean: clean
+	@printf "\033[32m  CLEAN   \033[0m%s\n" "$(NAME)"
 	@rm -f $(NAME)
 
 re: fclean all

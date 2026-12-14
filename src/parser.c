@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../inc/push_swap.h"
 
 static int	handle_arg(char *arg, char ***tab, t_data *data)
 {
@@ -27,7 +27,7 @@ static int	handle_arg(char *arg, char ***tab, t_data *data)
 	tmp = ft_split(arg, ' ');
 	if (!tmp)
 		return (1);
-	ret = file_tab(tmp, tab, data);
+	ret = fill_tab(tmp, tab, data);
 	return (ret);
 }
 

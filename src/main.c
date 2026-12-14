@@ -6,21 +6,41 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:06:27 by mrburns           #+#    #+#             */
-/*   Updated: 2026/12/02 17:54:18 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:09:45 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../inc/push_swap.h"
+
+int	ft_is_sorted(int *stack_a, int size_a)
+{
+	int	i;
+
+	i = 0;
+	while (i < size_a - 1)
+	{
+		if (stack_a[i] > stack_a[i + 1])
+			return (0);
+		i++;
+	}
+	return (1);
+}
 
 static void	select_algorithm(t_data *data, float disorder)
 {
-	if (data->flag == SIMPLE)
+	if (ft_is_sorted(data->a, data->size_a))
+		return ;
+	if (data->size_a <= 3)
+		ft_selection_sort(data);
+	else if (data->size_a <= 5)
+		ft_selection_sort(data);
+	else if (data->flag == SIMPLE)
 		ft_selection_sort(data);
 	else if (data->flag == MEDIUM)
 		ft_chunck_based(data);
 	else if (data->flag == COMPLEX)
 		ft_radix_sort(data);
-	else if (data->flag == ADAPTIVE)
+	else
 	{
 		if (disorder < 0.2f)
 			ft_selection_sort(data);
@@ -74,7 +94,9 @@ int	main(int argc, char **argv)
 	ft_disorder(data->a, data->size_a, data);
 	data->start_disorder = data->disorder;
 	select_algorithm(data, data->disorder);
-	if (data->bench == 1)
+	if (data->flag == TOTAL_COUNT && data->bench == 0)
+		bench(data);
+	else if (data->bench == 1)
 		bench(data);
 	free(data->a);
 	free(data->b);

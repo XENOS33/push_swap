@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 12:30:25 by mrburns           #+#    #+#             */
-/*   Updated: 2026/12/03 11:21:07 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/12/08 15:22:55 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-#include <fcntl.h>
 
 void	ft_strlcpy(char *dst, const char *src, int size);
 char	*ft_strjoin(char *stash, char *buf);

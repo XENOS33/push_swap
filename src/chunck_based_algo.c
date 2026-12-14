@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   chunck_based_algo.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jucourbe <jucourbe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:25:49 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/17 18:03:36 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/12/09 22:20:27 by jucourbe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../inc/push_swap.h"
 
 int	max_b(t_data *data)
 {

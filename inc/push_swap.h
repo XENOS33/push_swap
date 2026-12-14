@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 18:39:32 by clbranas          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/02 17:54:27 by clbranas         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/05 12:01:06 by mrburns          ###   ########.fr       */
->>>>>>> origin/jucourbe
+/*   Updated: 2026/12/10 17:08:39 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +37,8 @@
 # define MEDIUM 1
 # define COMPLEX 2
 # define ADAPTIVE 3
-# define BENCH 4
+# define TOTAL_COUNT 4
+# define BENCH 5
 
 typedef struct s_data
 {
@@ -68,6 +65,7 @@ void	stack_rrotate(int *arr, int size);
 
 /* Push_swap operations */
 void	do_op(t_data *data, long op);
+void	ft_normalize(t_data *data);
 
 /* Parsing */
 int		parser(char **av, t_data *data);
@@ -77,7 +75,7 @@ char	**ft_split(char const *s, char c);
 int		is_num(char *tab);
 int		check_double(int *a, int size_a);
 int		check_empty(char *av);
-int		file_tab(char **tmp, char ***tab, t_data *data);
+int		fill_tab(char **tmp, char ***tab, t_data *data);
 int		legit_flag(char *av, t_data *data);
 int		check_empty(char *av);
 int		file_tab(char **tmp, char ***tab, t_data *data);
@@ -97,10 +95,8 @@ void	show(t_data *data);
 void	step(t_data *data, int op);
 void	bench(t_data *data);
 
-void	ft_normalize(t_data *data);
-
 /* Bonus */
 void	do_op_bonus(t_data *data, long op);
-int	ft_strncmp(const char *s1, const char *s2);
+int		ft_strncmp(const char *s1, const char *s2);
 
 #endif

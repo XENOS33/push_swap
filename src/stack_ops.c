@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   stack_ops.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jucourbe <jucourbe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 22:04:09 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/19 14:50:47 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:36:31 by jucourbe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../inc/push_swap.h"
 
 void	stack_swap(int *arr, int size)
 {

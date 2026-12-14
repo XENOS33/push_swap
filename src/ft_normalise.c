@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_normalise.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jucourbe <jucourbe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 18:03:07 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/17 18:40:10 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/12/09 22:03:23 by jucourbe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../inc/push_swap.h"
 
 void	ft_normalize(t_data *data)
 {

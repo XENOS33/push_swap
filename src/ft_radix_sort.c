@@ -6,11 +6,11 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:53:05 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/17 18:03:53 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/12/10 14:06:30 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../inc/push_swap.h"
 
 static int	count_bits(int n)
 {

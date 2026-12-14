@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jucourbe <jucourbe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:18:52 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/19 16:48:29 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:36:17 by jucourbe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../inc/push_swap.h"
 
 static	size_t	count_words(char const *s, char c)
 {
@@ -93,7 +93,7 @@ static int	fill(char **result, char const *s, char c)
 char	**ft_split(char const *s, char c)
 {
 	char	**result;
-	int 	ret;
+	int		ret;
 
 	if (!s)
 		return (NULL);

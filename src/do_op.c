@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   do_op.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 22:10:50 by clbranas          #+#    #+#             */
-/*   Updated: 2026/12/03 19:26:13 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/12/10 17:13:18 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../inc/push_swap.h"
 #include <unistd.h>
 
 static const char	*op_type(long op)
@@ -43,11 +43,12 @@ static void	op_exec(t_data *data, long op)
 		stack_rrotate(data->b, data->size_b);
 }
 
-static void	print_op(long op)
+static void	print_op(long op, t_data *data)
 {
 	const char	*type;
 	int			i;
 
+	(void)data;
 	type = op_type(op);
 	if (!type)
 		return ;
@@ -64,7 +65,8 @@ void	do_op(t_data *data, long op)
 		return ;
 	op_exec(data, op);
 	data->count[op]++;
-	print_op(op);
+	if (data->flag != TOTAL_COUNT)
+		print_op(op, data);
 }
 
 void	do_op_bonus(t_data *data, long op)

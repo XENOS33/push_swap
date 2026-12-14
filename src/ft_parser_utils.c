@@ -6,11 +6,11 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 15:43:53 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/19 16:18:22 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:12:34 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../inc/push_swap.h"
 
 int	check_double(int *a, int size_a)
 {
@@ -73,18 +73,18 @@ int	legit_flag(char *av, t_data *data)
 {
 	int					i;
 	int					j;
-	static const char	*flags[5] = {"--simple", "--medium",
-		"--complex", "--adaptive", "--bench"};
+	static const char	*flags[6] = {"--simple", "--medium",
+		"--complex", "--adaptive", "--total-count", "--bench"};
 
 	i = 0;
 	j = 0;
-	while (i < 5)
+	while (i < 6)
 	{
 		while (flags[i][j] == av[j])
 		{
 			if (av[j] == '\0' && flags[i][j] == '\0')
 			{
-				if (i < 4)
+				if (i < 5)
 					data->flag = i;
 				else
 					data->bench = 1;
@@ -98,7 +98,7 @@ int	legit_flag(char *av, t_data *data)
 	return (1);
 }
 
-int	file_tab(char **tmp, char ***tab, t_data *data)
+int	fill_tab(char **tmp, char ***tab, t_data *data)
 {
 	int	i;
 	int	j;

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrburns <mrburns@student.42.fr>            +#+  +:+       +#+        */
+/*   By: jucourbe <jucourbe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:29:08 by mrburns           #+#    #+#             */
-/*   Updated: 2026/12/05 12:00:50 by mrburns          ###   ########.fr       */
+/*   Updated: 2026/12/08 16:36:28 by jucourbe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../inc/push_swap.h"
 
 int	ft_atoi(const char *nptr)
 {
@@ -46,16 +46,16 @@ size_t	count_caractere_argument(char **av)
 	size_t	count;
 
 	count = 0;
-	j = 0;
 	i = 0;
 	while (av[i])
 	{
+		j = 0;
 		while (av[i][j])
 		{
+			if (av[i][j] != ' ')
+				count++;
 			j++;
-			count++;
 		}
-		j = 0;
 		i++;
 	}
 	return (count);
